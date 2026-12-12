@@ -30,7 +30,13 @@ Portada conceptual de AgentHub (`xaugust24/AgentHub`, leído en esta corrida ví
 - **Clave privada:** se importa por SAF **solo como referencia** a `files/oci_private_key.pem` (privado, `allowBackup=false`); su contenido nunca aparece en UI, logs ni commits. Límite exacto documentado: una clave generada en Android Keystore no es exportable y no puede firmar como clave OCI registrada, por eso la referencia segura aquí es el fichero privado.
 - **Sin endpoint de inferencia inventado:** no existe configuración de endpoint IA Oracle en la app; una tarea ORACLE queda **`pendiente-de-nodo`** con el motivo exacto en pantalla. La demo E2E usa por eso el camino LOCAL/offline.
 
-## 4. Fuentes Bogotá + MCP obligatorio (verificado por red)
+## 4. Fuentes Bogotá + MCP interno de la app (verificado por red)
+
+> **Corrección del coordinador (texto oficial Think4Ever, 2026-12-12):** el
+> MCP de esta sección es **funcionalidad de la app** (registro de fuentes que
+> la propia app consulta) y **NO cuenta** como cumplimiento del MCP
+> obligatorio del Hack4thon. Ese criterio exige conectar la herramienta de IA
+> al MCP de Think4Ever con token del propietario; ver §12.
 
 Registro de 4 fuentes oficiales (URLs verificadas **en esta corrida, 2026-12-12, HTTP 200** con HEAD; `www.sisben.gov.co` no resolvió DNS y se descartó):
 
@@ -71,7 +77,7 @@ Sin emulador ni dispositivo en esta máquina (`adb devices` vacío vía platform
 3. **Flujo verificable completo:** §6 (queue → MCP → respuesta citada → checklist → recordatorio), con la salvedad honesta de dispositivo real pendiente.
 4. **IA con criterio:** validador de citas + NO VERIFICADO visible en vez de hechos sin fuente (§5).
 5. **Datos seguros:** solo datos ficticios en demo, fuentes .gov.co identificables con fecha, sin secretos en repo/logs (la clave OCI ni siquiera tiene campo de texto de contenido).
-6. **MCP obligatorio funcional:** servidor Python stdio real ejercitado en vivo + tools invocadas y registradas por tarea (§4). Prohibido el botón decorativo: no existe.
+6. **MCP obligatorio (Think4Ever): NO cumplido todavía — pendiente exacto.** Según el texto oficial pegado por el propietario, este criterio consiste en conectar OpenCode/Orca al MCP de Think4Ever con un token de Think4Ever (guía «Cómo crear el token MCP y conectarlo») y hacer con ella al menos una parte del trabajo, con dos evidencias (herramienta conectada + un cambio hecho por MCP). A la fecha de este informe la guía y el token **aún no llegaron**: no se inventó ninguno y no se hizo ninguna conexión. El MCP interno de fuentes de §4 es solo funcionalidad de la app y **no** se presenta como cumplimiento. Impacto si se entrega sin esas dos capturas: la entrega se evalúa, pero «Aprovechamiento de Think4Ever» **no pasa de 5/10**. Plan y destino de la evidencia: §12 y `evidencia/`.
 
 ## 9. Seguridad, permisos y red
 
@@ -87,4 +93,15 @@ Por diseño y por tests: con el teléfono sin red, la cola se procesa con el MCP
 2. **Nodo Oracle real:** configurar tenancy/user/region/fingerprint + importar .pem y pulsar verificar (GET instances); exponer endpoint de inferencia/MCP del propietario si se quiere la ruta ORACLE completa (hoy no se inventa).
 3. **Formato T4E:** confirmar si T4E acepta APK o solo importa el repo; esta rama es importable por GitHub.
 4. **MCP remoto:** HTTPS del propietario ↔ stdio de `mcp/` (puente HTTP del lado del nodo) para `mode="http-remoto"`.
+5. **MCP Think4Ever (obligatorio):** recibir la guía oficial y el token del propietario, conectar OpenCode/Orca al MCP de Think4Ever, ejecutar el cambio pequeño definido en §12 y guardar las dos capturas en `evidencia/` (sin token visible) — ver §12.
+
+## 12. MCP Think4Ever (criterio obligatorio) — pendiente exacto
+
+- **Herramienta de IA usada en este trabajo:** OpenCode / Orca (sesión worker `orca_session_id:7a21ceb1-2250-4e61-b764-834e77317881`, agente sol según la cadena de despacho del coordinador). Es esta misma herramienta la que debe conectarse al MCP de Think4Ever.
+- **Qué exige el criterio (texto oficial del propietario):** conectar la herramienta de IA (Claude Code, Codex, Cursor u otra; aquí OpenCode/Orca) al proyecto del equipo usando el **MCP de Think4Ever con un token de Think4Ever** y hacer con ella al menos una parte del trabajo. La evidencia requerida son **dos capturas**: (1) la herramienta conectada a Think4Ever y (2) un cambio que la herramienta hizo en el proyecto por MCP.
+- **Estado:** **pendiente de guía y token.** La guía «Cómo crear el token MCP y conectarlo» llega con el reglamento y todavía no está disponible en esta sesión. No se ha inventado token, URL ni conexión, y no se ha intentado ninguna conexión.
+- **Evidencia:** **ausente en esta entrega** (capturas 1 y 2 no existen todavía; no se simulan). Impacto declarado por el coordinador: sin esa evidencia la entrega se evalúa, pero «Aprovechamiento de Think4Ever» **no pasa de 5/10**.
+- **Cambio pequeño y real ya definido para ejecutar por MCP cuando llegue la guía:** crear en el proyecto de equipo en Think4Ever una nota/tarea documental titulada «Ítem 30 — Agente-Oracle v1.4.0: alcance y pendientes» con el resumen de §2 y §11 de este informe (o, si la guía expone otra operación documental equivalente, el cambio documental mínimo que esa guía permita sobre el proyecto). Es un cambio hecho por la herramienta vía MCP, verificable en el proyecto, sin tocar código del APK por esa vía.
+- **Dónde se guardará la evidencia:** carpeta `evidencia/` de este repo, con nombres previstos `evidencia/01_opencode_conectado_think4ever.png` y `evidencia/02_cambio_mcp_think4ever.png` (ver `evidencia/README_EVIDENCIA_MCP_THINK4EVER.md`). Regla: ninguna captura puede mostrar el token ni claves; si la conexión lo exhibe, se recorta/tapa antes de guardar.
+- **Lo que NO cuenta:** el servidor MCP interno de fuentes de §4 (`mcp/fuentes_bogota_mcp.py`) es funcionalidad de la app; crear/agregar un servidor MCP en el código del proyecto no cumple este criterio y nunca se presenta como tal.
 

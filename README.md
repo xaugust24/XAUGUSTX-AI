@@ -532,11 +532,16 @@ Informe completo: `INFORME_ITEM30.md`. Resumen verificado en esta maquina:
   `check_oracle`, solo lectura) + GET firmado solo con credenciales reales.
   Sin endpoint de inferencia inventado: la tarea ORACLE queda
   pendiente-de-nodo con el motivo exacto.
-- **Fuentes Bogota + MCP funcional**: registro SISBEN verificado por red el
+- **Fuentes Bogota + MCP interno de la app**: registro SISBEN verificado por red el
   2026-12-12 (4 URLs .gov.co HTTP 200) + servidor MCP Python stdio en `mcp/`
   (tools `buscar_fuentes`/`obtener_fuente`, ejercitado en vivo; salida en
   `docs/EVIDENCIA_MCP_ITEM30.jsonl`). En el telefono corre el espejo embebido
-  offline o el endpoint HTTPS configurado, con evidencia por tarea.
+  offline o el endpoint HTTPS configurado, con evidencia por tarea. Ojo:
+  este MCP interno es funcionalidad de la app y **no** cumple el criterio
+  obligatorio de MCP de Think4Ever (conectar OpenCode/Orca con token del
+  propietario + dos capturas); ese criterio queda pendiente exacto de la
+  guia/token, con impacto 5/10 sin evidencia — ver `INFORME_ITEM30.md` §12
+  y `evidencia/`.
 - **IA con criterio**: toda respuesta cita `[id · verif. fecha]`; el validador
   local marca NO VERIFICADO lo que no cite fuentes del registro usadas.
 
