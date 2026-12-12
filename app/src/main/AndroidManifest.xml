@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!--
+      Permisos minimos justificados (auditoria de seguridad, ver README):
+      - INTERNET: SOLO para descargar modelos GGUF desde fuentes oficiales fijadas
+        (huggingface.co, organizacion Qwen) tras accion expresa del usuario.
+        Las conversaciones NUNCA salen del dispositivo.
+      - ACCESS_NETWORK_STATE: solo para mostrar online/offline en la UI.
+      - RECORD_AUDIO: solo se pide en tiempo de ejecucion al pulsar el microfono
+        para dictar por voz (reconocimiento del sistema); sin esa accion no se graba nada.
+      - READ_EXTERNAL_STORAGE (maxSdkVersion=32, ver su bloque abajo): solo al
+        pulsar "Buscar GGUF" en Biblioteca (API<=32) para ver MediaStore.
+      Sin permisos de almacenamiento: la importacion usa el selector del sistema (SAF)
+      y los modelos viven en el almacenamiento interno de la app.
+    -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- READ_EXTERNAL_STORAGE (solo API 26-32, maxSdkVersion=32): permiso minimo
+         para consultar MediaStore.Files buscando .gguf SOLO cuando el usuario
+         pulsa "Buscar GGUF en el dispositivo" en Biblioteca. En API 33+ este
+         permiso ya no se declara (sin equivalente granular para .gguf
+         genericos) y la autodeteccion degrada a carpetas propias + SAF.
+         Nunca MANAGE_EXTERNAL_STORAGE ni acceso amplio a archivos. -->
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+    <!-- RECORD_AUDIO: SOLO al pulsar el microfono del chat (dictado). La app lo pide
+         en tiempo de ejecucion en ese momento; nunca al arrancar. La lectura TTS no lo necesita. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+
+    <uses-feature
+        android:name="android.hardware.microphone"
+        android:required="false" />
+
+    <application
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="XAUGUSTX AI"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:usesCleartextTraffic="false"
+        android:theme="@style/Theme.XAUGUSTXAI">
+
+        <activity
+            android:name=".MainActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:exported="true"
+            android:label="XAUGUSTX AI"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

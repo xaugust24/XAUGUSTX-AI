@@ -1,0 +1,23 @@
+# XAUGUSTX AI — artefactos locales (nunca versionar)
+*.iml
+.gradle/
+local.properties
+build/
+app/build/
+out/
+captures/
+.externalNativeBuild/
+.cxx/
+# llama.cpp vendorizado: se descarga fijado por commit+SHA (ver third_party/README_LLAMA_CPP.md)
+third_party/llama.cpp/
+# Artefactos y secretos de firma
+*.apk
+*.aab
+*.jks
+*.keystore
+keystore.properties
+.env
+.env.*
+!*.env.example
+# SO/imagenes locales del propietario si aparecen
+*.gguf

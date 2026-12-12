@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Ventana clara estilo XP/Luna desde el arranque (sin flash oscuro):
+         el tema visual completo (azul degradado, superficies claras) se
+         aplica en Compose con MsnTheme; aqui solo fondo y barras. -->
+    <style name="Theme.XAUGUSTXAI" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#D7E3F2</item>
+        <item name="android:statusBarColor">#0B3D91</item>
+        <item name="android:navigationBarColor">#0B3D91</item>
+    </style>
+</resources>
