@@ -52,6 +52,19 @@ class AppState(private val appContext: Context, private val scope: CoroutineScop
     private val historyStore = HistoryStore(File(appContext.filesDir, "history.json"))
     private val downloader = ModelDownloader(modelStore.modelsDir)
 
+    // Item 30: cola persistente del Agente-Oracle + configuracion OCI/MCP.
+    val agentTaskStore = com.xaugustx.ai.data.AgentTaskStore(appContext.filesDir)
+    val agentSettingsStore = com.xaugustx.ai.data.AgentSettingsStore(appContext)
+    var agentTasks by mutableStateOf<List<com.xaugustx.ai.agent.AgentTask>>(emptyList())
+        private set
+    var agentConfig by mutableStateOf(agentSettingsStore.load())
+        private set
+    /** Tick para que la pantalla Agente-Oracle repinte estado del servicio/cola. */
+    var agentServiceTick by mutableStateOf(0)
+        private set
+    var oracleCheckMessage by mutableStateOf<String?>(null)
+        private set
+
     val llamaEngine = LlamaCppEngine()
     val liteRtEngine = LiteRtLmEngine()
     val engines: List<InferenceEngine> = listOf(llamaEngine, liteRtEngine)
@@ -121,6 +134,7 @@ class AppState(private val appContext: Context, private val scope: CoroutineScop
     init {
         refreshModels()
         conversations = historyStore.loadAll()
+        agentTasks = agentTaskStore.loadTasks()
         refreshConnectivity()
         currentMode = settings.conversationMode
         // TextToSpeech se inicializa de forma asincrona: refrescar la UI al estar listo.
@@ -673,5 +687,106 @@ class AppState(private val appContext: Context, private val scope: CoroutineScop
             updatedAtMs = System.currentTimeMillis(),
         )
         conversations = historyStore.upsert(conv, conversations)
+    }
+
+    // ---------------- Agente-Oracle (item 30) ----------------
+
+    val lastAgentTask: com.xaugustx.ai.agent.AgentTask?
+        get() = agentTasks.maxByOrNull { it.createdMs }
+
+    fun refreshAgentQueue() {
+        agentTasks = agentTaskStore.loadTasks()
+        agentConfig = agentSettingsStore.load()
+        agentServiceTick++
+    }
+
+    fun enqueueAgentTask(query: String, sendToOracle: Boolean, isDemo: Boolean) {
+        clearBanners()
+        val clean = query.trim()
+        if (clean.isEmpty()) {
+            errorMessage = "Escribe una consulta o usa la tarea demo."
+            return
+        }
+        val task = com.xaugustx.ai.agent.AgentTask(
+            title = if (isDemo) "Demo Bogota: encuesta Sisbén IV (ficticio)" else "Tarea: ${clean.take(42)}",
+            query = clean,
+            isDemo = isDemo,
+            sendToOracle = sendToOracle,
+            route = if (sendToOracle) {
+                com.xaugustx.ai.agent.TaskRoute.ORACLE.name
+            } else {
+                com.xaugustx.ai.agent.TaskRoute.LOCAL.name
+            },
+        )
+        agentTasks = agentTaskStore.upsert(task)
+        statusMessage = if (sendToOracle) {
+            "Tarea encolada con ruta ORACLE (interruptor activo solo para esta tarea). " +
+                "Sin endpoint de inferencia configurado quedara pendiente-de-nodo; nada se inventa."
+        } else {
+            "Tarea encolada con ruta LOCAL. Nada sale del telefono. Inicia el servicio en Agente-Oracle para procesarla en segundo plano."
+        }
+    }
+
+    fun startAgentService() {
+        clearBanners()
+        refreshDevice()
+        com.xaugustx.ai.agent.AgentForegroundService.start(appContext)
+        agentServiceTick++
+        statusMessage = "Servicio en segundo plano iniciado (notificacion permanente visible). " +
+            "Procesa la cola en serie con governor de RAM."
+    }
+
+    fun stopAgentService() {
+        com.xaugustx.ai.agent.AgentForegroundService.stop(appContext)
+        agentServiceTick++
+        statusMessage = "Servicio en segundo plano detenido. La cola persistida queda en el telefono."
+    }
+
+    fun saveAgentConfig(config: com.xaugustx.ai.oracle.OracleConfig) {
+        agentSettingsStore.save(config)
+        agentConfig = agentSettingsStore.load()
+        oracleCheckMessage = null
+        statusMessage = "Configuracion Agente-Oracle guardada (solo referencias locales; ninguna clave en claro)."
+    }
+
+    /**
+     * Importa la clave .pem elegida por el usuario (SAF) SOLO como referencia
+     * privada en files/. Su contenido nunca se muestra, registra ni commitea.
+     */
+    fun importOracleKey(uri: Uri) {
+        clearBanners()
+        scope.launch {
+            try {
+                val bytes = withContext(Dispatchers.IO) {
+                    val dest = File(appContext.filesDir, com.xaugustx.ai.oracle.OracleAndroidClient.PRIVATE_KEY_FILE_NAME)
+                    val input = appContext.contentResolver.openInputStream(uri)
+                        ?: throw IllegalStateException("No se pudo abrir el .pem elegido.")
+                    input.use { ins -> dest.outputStream().use { out -> ins.copyTo(out) } }
+                    dest.length()
+                }
+                saveAgentConfig(
+                    agentConfig.copy(
+                        privateKeyRef = com.xaugustx.ai.oracle.OracleAndroidClient.PRIVATE_KEY_FILE_NAME
+                    )
+                )
+                statusMessage = "Clave OCI importada como referencia privada en la app ($bytes bytes). " +
+                    "Su contenido nunca aparece en pantalla ni en registros."
+            } catch (e: Exception) {
+                errorMessage = "Error al importar la clave OCI: ${e.message}"
+            }
+        }
+    }
+
+    /** GET OCI firmado de solo lectura, solo si hay credenciales reales configuradas. */
+    fun verifyOracleReadOnly() {
+        clearBanners()
+        oracleCheckMessage = "Verificando OCI (GET firmado, solo lectura)..."
+        scope.launch {
+            val result = withContext(Dispatchers.IO) {
+                com.xaugustx.ai.oracle.OracleAndroidClient.getInstancesReadOnly(appContext, agentConfig)
+            }
+            oracleCheckMessage = "[${result.status}] ${result.message}"
+            if (result.ok) statusMessage = oracleCheckMessage else errorMessage = oracleCheckMessage
+        }
     }
 }

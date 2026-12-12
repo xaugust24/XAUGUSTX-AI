@@ -1,0 +1,76 @@
+{
+  "registro": "fuentes-bogota-xaugustx",
+  "verificado": "2026-12-12",
+  "nota": "URLs verificadas por red el 2026-12-12 (HTTP 200, dominios .gov.co). Espejo del registro embebido en app/src/main/java/com/xaugustx/ai/data/BogotaSources.kt; mantener ambos en sincronia (ids identicos).",
+  "fuentes": [
+    {
+      "id": "sisben-sdp-metodologia-4",
+      "title": "Sisben Metodologia IV",
+      "entity": "Secretaria Distrital de Planeacion (SDP), Alcaldia de Bogota",
+      "url": "https://www.sdp.gov.co/gestion-estudios-estrategicos/sisben/metodologia-4",
+      "publishedDate": "sin fecha visible en la pagina",
+      "verifiedDate": "2026-12-12",
+      "summary": "La SDP coordina en Bogota los operativos de encuesta Sisbén IV, conforma y actualiza la base y la remite al DNP. La solicitud de primera vez puede registrarse en linea o en la Red CADE; estar registrado exige la visita donde se aplica la encuesta.",
+      "checklist": [
+        "Documento de identidad vigente de todos los integrantes del hogar (en presencial: fisico del jefe de hogar y copias legibles de los demas).",
+        "Copia de un recibo de servicio publico de luz o agua para validar la direccion de la vivienda.",
+        "Datos de contacto: correo electronico y telefonos.",
+        "Solicitud virtual de primera vez en sisbensol.sdp.gov.co, o presencial en un punto de la Red CADE.",
+        "La unica manera de estar registrado es la visita en la que se aplica la encuesta."
+      ],
+      "nextStep": "Registrar la solicitud (virtual en sisbensol.sdp.gov.co o presencial en Red CADE) y esperar la visita donde se aplica la encuesta.",
+      "keywords": ["sisben", "encuesta", "planeacion", "sdp", "cade", "hogar", "clasificacion", "subsidio"]
+    },
+    {
+      "id": "sisben-bogota-2025-salud",
+      "title": "Solicita tu encuesta Sisbén IV y asegura tu afiliacion al sistema de salud",
+      "entity": "Secretaria Distrital de Salud / bogota.gov.co (Alcaldia de Bogota)",
+      "url": "https://bogota.gov.co/mi-ciudad/salud/encuesta-sisben-en-bogota-2025-y-afiliacion-al-sistema-de-salud",
+      "publishedDate": "2025-02-17",
+      "verifiedDate": "2026-12-12",
+      "summary": "El tramite de encuesta Sisbén IV es gratuito y no requiere intermediarios. La solicitud puede hacerse virtual (sdp.gov.co, boton Sisbén, pestana Consultas, 'Solicite aqui la encuesta SISBÉN IV', enlace directo sisbensol.sdp.gov.co) o presencial.",
+      "checklist": [
+        "Tramite gratuito, sin intermediarios.",
+        "Virtual: ingresar a sdp.gov.co, boton Sisbén, pestana Consultas, 'Solicite aqui la encuesta SISBÉN IV' (enlace directo: sisbensol.sdp.gov.co).",
+        "Incluir datos de identificacion de los integrantes del hogar y de la vivienda que habitan.",
+        "Al terminar el procedimiento virtual, el registro queda confirmado.",
+        "Presencial: tambien puede realizarse en los puntos de atencion establecidos."
+      ],
+      "nextStep": "Entra a sisbensol.sdp.gov.co y registra la solicitud con los datos del hogar; guarda la confirmacion del registro.",
+      "keywords": ["sisben", "salud", "afiliacion", "encuesta", "virtual", "gratuito", "sisbensol"]
+    },
+    {
+      "id": "sisben-bogota-2024-actualiza",
+      "title": "Actualiza la encuesta del Sisbén IV y mantén tu afiliacion al sistema de salud",
+      "entity": "Secretaria Distrital de Salud / bogota.gov.co (Alcaldia de Bogota)",
+      "url": "https://bogota.gov.co/mi-ciudad/salud/actualiza-encuesta-del-sisben-y-manten-afiliacion-en-salud-en-bogota",
+      "publishedDate": "2024-05-06",
+      "verifiedDate": "2026-12-12",
+      "summary": "Si aun no has sido encuestado, la encuesta se solicita en el CADE o SuperCADE mas cercano presentando documento de identidad (preferiblemente del jefe de hogar) y un recibo de servicio publico del lugar de residencia.",
+      "checklist": [
+        "Documento de identidad, preferiblemente el del jefe de hogar.",
+        "Un recibo de servicio publico del lugar de residencia.",
+        "Solicitarla en el punto de atencion de la Secretaria Distrital de Planeacion - encuesta Sisbén - en el CADE o SuperCADE mas cercano a la residencia.",
+        "Informacion: Linea de Servicio a la Ciudadania (601) 3295090."
+      ],
+      "nextStep": "Acercarte al CADE o SuperCADE mas cercano con documento de identidad y un recibo de servicio publico de tu residencia.",
+      "keywords": ["sisben", "actualizar", "cade", "supercade", "salud", "afiliacion", "linea 195", "3295090"]
+    },
+    {
+      "id": "sisben-sol-sdp-registro",
+      "title": "Registro Solicitudes SISBÉN IV",
+      "entity": "Secretaria Distrital de Planeacion (SDP), Alcaldia de Bogota",
+      "url": "https://sisbensol.sdp.gov.co/",
+      "publishedDate": "sin fecha visible en la pagina",
+      "verifiedDate": "2026-12-12",
+      "summary": "Portal oficial de registro de solicitudes de nueva encuesta Sisbén en Bogota: se registran los datos para la solicitud de visita (integrantes del hogar, direccion de la vivienda en Bogota y datos de contacto).",
+      "checklist": [
+        "Cedula original y fotocopia legible del documento de identidad de todos los integrantes del hogar.",
+        "Direccion de la vivienda en Bogota y datos de contacto (telefono).",
+        "El registro en linea pide la solicitud de visita; la encuesta se aplica en la visita."
+      ],
+      "nextStep": "Completa el registro de solicitud en sisbensol.sdp.gov.co y conserva tus documentos para la visita del encuestador.",
+      "keywords": ["sisben", "registro", "solicitud", "visita", "sisbensol", "encuesta"]
+    }
+  ]
+}

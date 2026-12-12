@@ -50,8 +50,8 @@ android {
         applicationId = "com.xaugustx.ai"
         minSdk = 26
         targetSdk = 35
-        versionCode = 4
-        versionName = "1.3.0"
+        versionCode = 5
+        versionName = "1.4.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         // llama.cpp (JNI/NDK): el dispositivo debe ser arm64 o x86_64 (emulador).

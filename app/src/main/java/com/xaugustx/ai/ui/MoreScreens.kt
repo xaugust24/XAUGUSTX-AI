@@ -374,6 +374,8 @@ fun PrivacyScreen(state: AppState) {
                 Bullet("RECORD_AUDIO: solo se pide al pulsar Dictar en el chat (dictado del sistema). Sin esa accion, nada se graba.")
                 Bullet("READ_EXTERNAL_STORAGE (solo Android 12 o anterior, API<=32; en el manifiesto con maxSdkVersion=32): solo se pide al pulsar \"Buscar GGUF en el dispositivo\" en Biblioteca, para consultar MediaStore buscando .gguf ya indexados. Si lo deniegas, la busqueda degrada a las carpetas propias de la app y el resto se importa con SAF. Nunca se pide MANAGE_EXTERNAL_STORAGE ni permiso amplio de archivos; en Android 13+ ni siquiera se declara.")
                 Bullet("Ningun permiso de contactos, ubicacion, camara, SMS ni almacenamiento amplio.")
+                Bullet("Agente-Oracle (pantalla propia): FOREGROUND_SERVICE + FOREGROUND_SERVICE_DATA_SYNC + WAKE_LOCK solo existen para el servicio visible que TU inicias en esa pantalla (notificacion permanente, tipo dataSync Android 14/15, wakelock parcial con timeout); POST_NOTIFICATIONS se pide en tiempo de ejecucion solo al pulsar Iniciar. Sin tu accion, el servicio no arranca ni hay trabajo en segundo plano.")
+                Bullet("Red del Agente-Oracle: ninguna por defecto. Solo (a) GET OCI firmado de solo lectura si configuraste tus credenciales OCI, (b) endpoint MCP HTTPS solo si lo configuras, (c) ruta ORACLE por tarea solo con su interruptor activo. La cola, los recordatorios y el registro de fuentes viven en el telefono; la clave OCI .pem solo se referencia en el almacenamiento privado y nunca se muestra ni se registra.")
             }
         }
 

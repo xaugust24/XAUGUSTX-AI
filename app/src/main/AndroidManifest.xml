@@ -28,6 +28,14 @@
     <!-- RECORD_AUDIO: SOLO al pulsar el microfono del chat (dictado). La app lo pide
          en tiempo de ejecucion en ese momento; nunca al arrancar. La lectura TTS no lo necesita. -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <!-- Item 30 (Agente-Oracle): servicio en primer plano VISIBLE iniciado solo
+         por accion del usuario en la pantalla Agente-Oracle. dataSync declarado
+         para Android 14/15; WAKE_LOCK parcial con timeout; POST_NOTIFICATIONS se
+         pide en tiempo de ejecucion solo al pulsar Iniciar (API 33+). -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <uses-feature
         android:name="android.hardware.microphone"
@@ -53,5 +61,12 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- Coordinador gama baja en segundo plano: exported=false, solo lo
+             arranca/parada la propia app tras accion del usuario. -->
+        <service
+            android:name=".agent.AgentForegroundService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
     </application>
 </manifest>

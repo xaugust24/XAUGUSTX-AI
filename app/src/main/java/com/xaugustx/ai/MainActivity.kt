@@ -43,6 +43,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.unit.dp
 import com.xaugustx.ai.data.ConversationMode
+import com.xaugustx.ai.ui.AgentScreen
 import com.xaugustx.ai.ui.AppState
 import com.xaugustx.ai.ui.ChatScreen
 import com.xaugustx.ai.ui.DownloadsScreen
@@ -63,6 +64,7 @@ import kotlinx.coroutines.launch
 
 private enum class Tab(val label: String, val glyph: String) {
     CHAT("Chat", ":-)"),
+    AGENT("Agente-Oracle", "OR"),
     MODELS("Modelos", "MO"),
     DOWNLOADS("Descargas", "↓"),
     HISTORY("Historial", "≡"),
@@ -232,6 +234,7 @@ private fun AppContent(
             Box(Modifier.weight(1f)) {
                 when (tab) {
                     Tab.CHAT -> ChatScreen(state)
+                    Tab.AGENT -> AgentScreen(state)
                     Tab.MODELS -> ModelsScreen(state)
                     Tab.DOWNLOADS -> DownloadsScreen(state) { onTabChange(Tab.MODELS) }
                     Tab.HISTORY -> HistoryScreen(state) { onTabChange(Tab.CHAT) }

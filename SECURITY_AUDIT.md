@@ -123,7 +123,37 @@ catalogo se etiqueta *origen no certificado* y `verified=false` en metadato.
   nuevo con el mismo nombre, el SHA de la app lo rechazaria (falla cerrada).
 - LiteRT-LM no esta integrado: no hay superficie suya que auditar todavia.
 
-## 8. Comandos de verificacion sugeridos (reproducibles)
+## 9. Addendum item 30 (v1.4.0, 2026-12-12) — Agente-Oracle
+
+Informe: `INFORME_ITEM30.md`. Superficie nueva auditada:
+
+- **Permisos nuevos (minimos, ver manifiesto):** `FOREGROUND_SERVICE` +
+  `FOREGROUND_SERVICE_DATA_SYNC` (el servicio visible exige tipo declarado en
+  Android 14/15), `WAKE_LOCK` (parcial, siempre con timeout de 15 min) y
+  `POST_NOTIFICATIONS` (runtime, solo al pulsar Iniciar en API 33+; sin el
+  permiso el servicio no se inicia). El servicio es `exported=false` y solo
+  arranca por accion del usuario; sin esa accion no hay trabajo en fondo.
+- **Red nueva (acotada):** (a) GET OCI firmado **solo lectura** a
+  `iaas.{region}.oraclecloud.com/20160918/instances` **solo** si el usuario
+  configuro tenancy/user/region/fingerprint y una clave .pem referenciada —
+  mismo modelo que AgentHub `check_oracle`; jamas aprovisiona ni modifica;
+  (b) POST JSON-RPC tools/call al endpoint MCP **HTTPS solo si el propietario
+  lo configuro** (sin endpoint, MCP embebido 100 % offline); (c) las descargas
+  de catalogo existentes. **No hay endpoint de inferencia Oracle**: una tarea
+  ORACLE queda pendiente-de-nodo sin enviar nada.
+- **Clave privada OCI:** se importa por SAF solo como referencia a
+  `files/oci_private_key.pem` (privado, sin backup). Nunca se muestra en UI,
+  nunca va a logs (los mensajes solo incluyen status/HTTP), nunca al repo.
+  Un campo de texto guarda solo rutas/OCIDs/huella/endpoint, no secretos.
+- **Datos locales nuevos:** `files/agent_queue.json` (tareas y evidencia MCP —
+  contiene la consulta que escribio el propio usuario; sin backup) y
+  `files/agent_reminders.json`. Sin telemetria en ninguna ruta.
+- **Sin cambios en lo prohibido:** sin `Runtime.exec`, sin codigo remoto
+  ejecutable, sin WorkManager, sin dependencias nuevas; `net/` sigue siendo
+  el paquete de descargas y `agent/`/`oracle/` solo abren red en los dos
+  casos (a)/(b) anteriores, tras accion/configuracion del usuario.
+
+## 10. Comandos de verificacion sugeridos (reproducibles)
 
 ```text
 gradle :app:testDebugUnitTest

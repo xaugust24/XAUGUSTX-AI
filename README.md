@@ -515,3 +515,37 @@ keystore externa), `aapt2 dump badging` = versionCode 4 / versionName
 sin emulador ni dispositivos aqui, mover/borrar el original (incluidas
 confirmaciones del sistema), el tema en vivo en pantalla real y la prueba
 offline/TTS/STT/Psicologo quedan pendientes de dispositivo real (ver §7).
+
+## 11. Agente-Oracle en segundo plano (v1.4.0, item 30, 2026-12-12)
+
+Informe completo: `INFORME_ITEM30.md`. Resumen verificado en esta maquina:
+
+- **Pantalla Agente-Oracle** en la misma app: perfil (RAM/almacenamiento/ABI/
+  nucleos/bateria/termico), servicio en segundo plano, cola persistente
+  (`files/agent_queue.json`), recordatorios locales y resultado con evidencia.
+- **ForegroundService visible** iniciado solo por el usuario (notificacion
+  permanente, tipo `dataSync`, wakelock parcial con timeout; sin WorkManager
+  ni dependencias nuevas), governor honesto de RAM/termico/bateria, y ruta
+  por tarea LOCAL/ORACLE (interruptor por tarea OFF por defecto).
+- **Oracle solo lectura**: chequeo sin red `sin_configurar` con faltantes +
+  firma OCI V1 RSA-SHA256 determinista (portada de AgentHub `oci.py`/
+  `check_oracle`, solo lectura) + GET firmado solo con credenciales reales.
+  Sin endpoint de inferencia inventado: la tarea ORACLE queda
+  pendiente-de-nodo con el motivo exacto.
+- **Fuentes Bogota + MCP funcional**: registro SISBEN verificado por red el
+  2026-12-12 (4 URLs .gov.co HTTP 200) + servidor MCP Python stdio en `mcp/`
+  (tools `buscar_fuentes`/`obtener_fuente`, ejercitado en vivo; salida en
+  `docs/EVIDENCIA_MCP_ITEM30.jsonl`). En el telefono corre el espejo embebido
+  offline o el endpoint HTTPS configurado, con evidencia por tarea.
+- **IA con criterio**: toda respuesta cita `[id · verif. fecha]`; el validador
+  local marca NO VERIFICADO lo que no cite fuentes del registro usadas.
+
+Verificado: `:app:testDebugUnitTest` **56/56 OK** (35 + 21 nuevos de
+governor/registro/validador/firma OCI/procesador), `:app:assembleRelease` +
+`lintVitalRelease` OK, `apksigner verify` = Verifies (v2, 1 signer),
+`aapt2` = versionCode 5 / 1.4.0 con los permisos nuevos del servicio
+(FOREGROUND_SERVICE/_DATA_SYNC, WAKE_LOCK, POST_NOTIFICATIONS). APK en
+Downloads `XAUGUSTX-AI-1.4.0-oracle-background.apk`. **No verificado en
+Android** (sin dispositivo ni emulador aqui): el servicio en pantalla real,
+el GET OCI con credenciales reales, el nodo MCP remoto y la aceptacion de
+APK en T4E quedan como pendientes exactos del informe.
