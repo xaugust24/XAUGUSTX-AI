@@ -1,5 +1,7 @@
 # XAUGUSTX AI — Android local-first (GGUF offline)
 
+> **Orden de entregables (corrección T4E, ítem 30):** **1) Webapp PWA en Think4Ever** (`webapp/`, ver §11 y `docs/T4E_WEBAPP.md`) — la que se acondiciona a app en el celular (A2HS); **2) APK Android compañero** (opcional, conserva chat local GGUF, voz y servicio en segundo plano real). El APK solo no basta como entrega principal para T4E.
+
 App Android que descarga (solo desde fuentes oficiales fijadas y solo tras accion
 expresa del usuario), importa, administra, selecciona y ejecuta modelos GGUF
 **localmente y sin internet**: tras instalar un modelo, el chat funciona offline
@@ -554,3 +556,17 @@ Downloads `XAUGUSTX-AI-1.4.0-oracle-background.apk`. **No verificado en
 Android** (sin dispositivo ni emulador aqui): el servicio en pantalla real,
 el GET OCI con credenciales reales, el nodo MCP remoto y la aceptacion de
 APK en T4E quedan como pendientes exactos del informe.
+
+### Webapp T4E (correccion del propietario)
+
+El APK solo no basta para T4E: debe ser una webapp acondicionable a app.
+Nueva entrega principal: **webapp PWA estatica sin build en `webapp/`**
+(manifest, service worker de shell, iconos, tema oscuro) con la demo Bogota
+SISBEN jerarquizada por citas, endpoint MCP opcional guardado solo en el
+navegador y resultado local etiquetado honesto si no hay endpoint; mas un
+`index.html` en la raiz que redirige a `webapp/` por si el panel importa la
+raiz. El APK queda como companero. Verificado por HTTP local (200 en `/`,
+`/webapp/`, manifest, sw, css/js, iconos) y test Node de la logica pura;
+pendiente exacto: abrirla en el panel T4E real del propietario e instalarla
+(A2HS) en Android real. Detalle: `docs/T4E_WEBAPP.md` e
+`INFORME_ITEM30.md` §13. Android no se recompilo por esta correccion.

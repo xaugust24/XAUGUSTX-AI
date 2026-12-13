@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a1e3c">
+  <meta name="description" content="XAUGUSTX AI webapp: orientacion Bogota con fuentes oficiales citadas (demo ficticia SISBEN). Organizacion local u endpoint MCP configurado.">
+  <title>XAUGUSTX AI — Webapp Bogota</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="appbar">
+  <h1>XAUGUSTX AI :-)</h1>
+  <p>Webapp Bogota con fuentes oficiales citadas · Demo ficticia SISBEN</p>
+</header>
+
+<main class="wrap">
+  <section class="card">
+    <h2>Consulta (demo ficticia)</h2>
+    <p class="muted">Usuaria <strong>ficticia</strong> en Bogota con telefono gama baja que necesita solicitar la encuesta SISBEN IV de su hogar. Sin datos personales reales, sin diagnosticos medicos.</p>
+    <label for="consulta">Escribe la consulta</label>
+    <textarea id="consulta" rows="4"></textarea>
+    <div class="row">
+      <button type="button" class="btn secondary" id="btnDemo">Cargar consulta demo</button>
+      <button type="button" class="btn" id="btnConsultar">Consultar</button>
+    </div>
+    <button type="button" class="btn secondary" id="btnInstalar" hidden>Instalar app en este telefono</button>
+    <p class="small muted" id="estadoRed" role="status"></p>
+  </section>
+
+  <section class="card" id="resultadoCard" hidden>
+    <h2>Resultado</h2>
+    <p><span class="badge info" id="resModo">—</span> <span class="badge" id="resValidador">—</span></p>
+    <p class="small" id="resValidacionMotivo"></p>
+    <p class="small muted" id="resMotivo"></p>
+    <pre class="respuesta" id="resTexto"></pre>
+    <h3>Fuentes usadas</h3>
+    <ul class="limpia" id="resFuentes"></ul>
+    <h3>Registro de la llamada MCP</h3>
+    <div class="log" id="logMcp">(sin llamadas todavia)</div>
+  </section>
+
+  <section class="card">
+    <h2>Cola local persistente</h2>
+    <p class="muted small">Las tareas quedan guardadas en este navegador (localStorage). Al volver la conexion o la visibilidad se reintenta el modo remoto si hay endpoint configurado.</p>
+    <div id="cola"></div>
+    <button type="button" class="btn secondary" id="btnAvisos">Activar avisos del navegador</button>
+    <div class="aviso small">
+      <strong>Segundo plano web, honesto:</strong> esto <strong>no</strong> es un ForegroundService Android.
+      La webapp no promete trabajo garantizado con la pestana cerrada; procesa al estar abierta/visible y reintenta al volver online.
+      El APK de XAUGUSTX AI conserva como companero el servicio en segundo plano real de Android.
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Endpoint MCP (opcional, solo en este navegador)</h2>
+    <p class="muted small">Pega aqui el endpoint que el panel de Think4Ever genere para el equipo. Se guarda <strong>solo en localStorage de este navegador</strong>, nunca en el repo. Sin endpoint, todo corre local. Este endpoint de fuentes <strong>no</strong> sustituye la evidencia MCP de Think4Ever (herramienta + token), que sigue pendiente de la guia oficial.</p>
+    <label for="endpoint">Endpoint MCP (HTTPS)</label>
+    <input type="url" id="endpoint" placeholder="https://…" autocomplete="off">
+    <label for="bearer">Bearer opcional (solo si el endpoint lo pide)</label>
+    <input type="password" id="bearer" placeholder="opcional, solo este navegador" autocomplete="off">
+    <div class="row">
+      <button type="button" class="btn" id="btnGuardarEndpoint">Guardar en este navegador</button>
+      <button type="button" class="btn secondary" id="btnBorrarEndpoint">Borrar endpoint</button>
+    </div>
+  </section>
+
+  <footer>
+    XAUGUSTX AI webapp — PWA estatica sin build. Fuentes oficiales .gov.co verificadas el 2026-12-12.
+    El APK companero conserva chat local GGUF, voz y servicio en segundo plano Android.
+  </footer>
+</main>
+
+<script src="js/fuentes.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
